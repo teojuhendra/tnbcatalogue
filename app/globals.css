@@ -3,3 +3,31 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* Hero Swiper Pagination */
+.hero-swiper .swiper-pagination {
+  bottom: 40px !important;
+}
+
+.hero-swiper .swiper-pagination-bullet {
+  width: 10px !important;
+  height: 10px !important;
+
+  background: rgba(255, 255, 255, 0.4) !important;
+
+  opacity: 1 !important;
+
+  transition: all 0.3s ease !important;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+  width: 30px !important;
+
+  border-radius: 9999px !important;
+
+  background: linear-gradient(
+    to right,
+    rgb(147, 51, 234),
+    rgb(236, 72, 153)
+  ) !important;
+}

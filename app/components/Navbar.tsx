@@ -39,7 +39,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link
           href="#home"
-          className={`${scrolled ? "bg-linear-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent text-xl font-bold" : "text-xl font-bold text-black"}`}
+          className={`${scrolled ? "bg-linear-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent text-xl font-bold" : "text-xl font-bold text-white"}`}
         >
           tnb Co.
         </Link>
@@ -49,16 +49,33 @@ export default function Navbar() {
           {navItems.map((item) => {
             const isActive = activeSection === item.href;
 
+            const handleScroll = () => {
+              const element = document.getElementById(item.href);
+
+              if (!element) return;
+
+              element.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            };
+
             return (
-              <a
+              <button
                 key={item.href}
-                href={`#${item.href}`}
-                className={`text-sm font-medium transition-colors duration-200 ${
-                  isActive ? "text-black" : "text-gray-500 hover:text-black"
+                onClick={handleScroll}
+                className={`text-sm cursor-pointer font-medium transition-colors duration-200 ${
+                  !scrolled
+                    ? isActive
+                      ? "text-white"
+                      : "text-gray-300 hover:text-white"
+                    : isActive
+                      ? "text-black"
+                      : "text-gray-500 hover:text-black"
                 }`}
               >
                 {item.label}
-              </a>
+              </button>
             );
           })}
         </nav>
