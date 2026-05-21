@@ -1,11 +1,13 @@
 import Navbar from "@/app/components/Navbar";
 import Hero from "./components/Hero";
+import Categories from "./components/Categories";
 
 export default function HomePage() {
   return (
     <main className="scroll-smooth">
       <Navbar />
       <Hero />
+      <Categories />
 
       <section
         id="home"
